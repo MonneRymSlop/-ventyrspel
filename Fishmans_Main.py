@@ -1,35 +1,48 @@
 #IMPORTS:
 import Title_modul
 import time
+import random
 
-svar = input("Starta spel?" )
-if svar == "ja":
-    Title_modul.print_title()
-elif svar == "nej":
-    quit()
+while True:
+    svar = input("Starta spel?" )
+    if svar == "ja":
+        Title_modul.print_title()
+        break
+    elif svar == "nej":
+        quit()
+    else:
+        print("Svara 'ja' eller 'nej'.")
 
 # Nu ska man välja fiske spö typ
 fiskespön ={
-    "Bengans superspö": {"grepp":4, "hållbarhet":8, "kastvikt":30,},
-    "kristers Gamla Fossil": {"grepp":3, "hållbarhet":10, "kastvikt":30,},  
-    "Svan Fångaren":{"grepp":5, "hållbarhet":9, "kastvikt":25,}
+    "Bengans Superspö": {"grepp":4, "hållbarhet":8, "kastvikt":30,},
+    "Kristers Gamla Fossil": {"grepp":3, "hållbarhet":10, "kastvikt":30,},  
+    "Svanfångaren":{"grepp":5, "hållbarhet":9, "kastvikt":25,}
 }
-print("Välj fiskespö")
+print("VÄLJ FISKESPÖ:")
 
 for spö, info in fiskespön.items():
-    print(f"{spö} Vilket har greppet {info["grepp"]} Och hållbarheten {info["hållbarhet"]} med Kastvikten {info["kastvikt"]}")
+    print(f"{spö}: Vilket har greppet; {info["grepp"]}, hållbarheten; {info["hållbarhet"]}, med Kastvikten; {info["kastvikt"]}")
 
-print ("-->Du kan uppgradera ditt fiskespö under spelets gång <--")
+print ("-->Du kan uppgradera ditt fiskespö under spelets gång<--")
 
 while True:
-    Val = input("vilket fiskespö vill du ha ----->  ")
+    Val = input("vilket fiskespö vill du ha? ----->  ")
     if Val in fiskespön:
         print(f"Du valde ----> {Val}")
         break
     else:
-        print("Ett sånt spö har vi tyvärr inte kompis tästa igen")
+        print("Ett sånt spö har vi tyvärr inte, testa igen kompis. Skriv exakt namn på spöet du vill ha!")
 
+print("---> NIVÅ 1 <---")
 
-
-
-
+while True:
+    fiskeval = Title_modul.vad_vill_du_göra()
+    if fiskeval == "1":
+        Title_modul.nivå1fiske
+        break
+    elif fiskeval == "2":
+        print("bobo")
+    elif fiskeval == "3":
+        print("chj")
+        

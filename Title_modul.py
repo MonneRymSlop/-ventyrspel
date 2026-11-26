@@ -1,4 +1,5 @@
 import time
+import random
 
 def print_title():
     rader = [
@@ -11,3 +12,50 @@ def print_title():
     for rad in rader:
         print(rad)
         time.sleep(0.2)
+
+#NIVÅ 1
+
+fiskarnivå1 ={
+    "Mört": {"vikt":15} ,
+    "Ströming" : {"vikt":15} ,
+    "Sardin":  {"vikt":10}   
+}
+
+def nivå1fiske():
+    fisk = random.choice(dict(fiskarnivå1))
+    info = fiskarnivå1[fisk]
+    print(fisk)
+
+
+# NIVÅ 2
+fiskarnivå2 ={
+    "Abbore":{"vikt":40} ,
+    "Sutare" : {"vikt":45}
+}
+
+
+#NIVÅ 3 
+fiskarnivå3={
+    "Gädda": {"vikt":50} ,
+    "lax":{"vikt":60},
+    "öring":{"vikt":55}
+    
+}
+
+#NIVÅ 4
+fiskarnivå4 ={
+    "karp":{"vikt":70},
+    "tonfisk":{"vikt":70}
+}
+
+#NIVÅ5
+fiskarnivå5 ={
+    "dugong":{"vikt":80},
+    "haj":{"vikt":90} ,
+    "bläckfisk":{"vikt":85}
+}
+
+
+def vad_vill_du_göra():
+    vad_vill_du_göra = input("Skriv 1 för att fiska, skriv 2 för att gå till ditt inventory, skriv 3 för att gå till affären: ")
+    return vad_vill_du_göra

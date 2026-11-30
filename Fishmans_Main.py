@@ -9,6 +9,7 @@ while True:
         Title_modul.print_title()
         break
     elif svar == "nej":
+        print("jahopp")
         quit()
     else:
         print("Svara 'ja' eller 'nej'.")
@@ -39,7 +40,8 @@ print("---> NIVÅ 1 <---")
 while True:
     fiskeval = Title_modul.vad_vill_du_göra()
     if fiskeval == "1":
-        print("poop")
+        Title_modul.Fisk
+        Title_modul.fånga(1)
         break
     elif fiskeval == "2":
         print("bobo")

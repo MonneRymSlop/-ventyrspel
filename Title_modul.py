@@ -15,7 +15,7 @@ def print_title():
 
 #___________________________________________________________________________________________
 #NIVÅ 1
-class Fisk    
+class Fisk:    
     def __init__(self, namn, värde, nivå):
         self.värde = värde
         self.namn = namn
@@ -24,7 +24,7 @@ fiskarnivå1 = [
     Fisk("Mört", 15, 1),
     Fisk("Strömming", 15, 1),
     Fisk("Sardin", 10, 1)
-
+]
 fiskarnivå2 = [
     Fisk("Abborre", 30, 2),
     Fisk("Sutare", 25, 2),
@@ -40,9 +40,7 @@ def fånga(nivå):
         slumpad_fisk = random.choice(fiskarnivå1)
     elif nivå == 2:
         slumpad_fisk = random.choice(fiskarnivå2)
-
-
-    return slumpad_fisk
+    print(slumpad_fisk)
 
 
 

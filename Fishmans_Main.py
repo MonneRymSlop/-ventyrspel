@@ -2,7 +2,9 @@
 import Title_modul
 import time
 import random
+#________________________________________________________________________________________________________________________________________
 
+#Startmeny
 while True:
     svar = input("Starta spel?" )
     if svar == "ja":
@@ -13,19 +15,25 @@ while True:
         quit()
     else:
         print("Svara 'ja' eller 'nej'.")
+#________________________________________________________________________________________________________________________________________
 
-# Nu ska man välja fiske spö typ
+#Välja startspö
 fiskespön ={
     "Bengans Superspö": {"grepp":4, "hållbarhet":8, "kastvikt":30,},
     "Kristers Gamla Fossil": {"grepp":3, "hållbarhet":10, "kastvikt":30,},  
     "Svanfångaren":{"grepp":5, "hållbarhet":9, "kastvikt":25,}
 }
-print("VÄLJ FISKESPÖ:")
+
+print("\n========== VÄLJ FISKESPÖ ==========\n")
 
 for spö, info in fiskespön.items():
-    print(f"{spö}: Vilket har greppet; {info["grepp"]}, hållbarheten; {info["hållbarhet"]}, med Kastvikten; {info["kastvikt"]}")
+    print(f"{spö}")
+    print(f"  Grepp:       {info['grepp']}")
+    print(f"  Hållbarhet:  {info['hållbarhet']}")
+    print(f"  Kastvikt:    {info['kastvikt']}")
+    print("-----------------------------------")
 
-print ("-->Du kan uppgradera ditt fiskespö under spelets gång<--")
+print("\nDu kan uppgradera ditt fiskespö under spelets gång.")
 
 while True:
     Val = input("vilket fiskespö vill du ha? ----->  ")
@@ -35,26 +43,20 @@ while True:
     else:
         print("Ett sånt spö har vi tyvärr inte, testa igen kompis. Skriv exakt namn på spöet du vill ha!")
 
+#________________________________________________________________________________________________________________________________________
 print("---> NIVÅ 1 <---")
+#________________________________________________________________________________________________________________________________________
 
-# while True:
-#     fiskeval = Title_modul.vad_vill_du_göra()
-#     if fiskeval == "1":
-#         Title_modul.fånga(1)    
-        
-#     elif fiskeval == "2":
-#         print("bobo")
-#     elif fiskeval == "3":
-#         print("chj")
-
+#skapa inventory
 inventory = []
-        
+#________________________________________________________________________________________________________________________________________
+
+#Nivå 1 kasta        
 while True:
     fiskeval = Title_modul.vad_vill_du_göra()
 
     if fiskeval == "1":
         fångad_fisk = Title_modul.fånga(1)
-        print("DEBUG:", fångad_fisk)
         inventory.append(fångad_fisk)
 
     elif fiskeval == "2":
@@ -72,3 +74,4 @@ while True:
 
     elif fiskeval == "3":
         print("Du går till affären.")
+#________________________________________________________________________________________________________________________________________

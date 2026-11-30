@@ -41,13 +41,21 @@ def fånga(nivå):
     elif nivå == 2:
         slumpad_fisk = random.choice(fiskarnivå2)
 
-    print("Du fick en:", slumpad_fisk.namn)
-    print("Fiskens värde är:", slumpad_fisk.värde)
+    print("\n========== FÅNGST ==========")
+    print(f"Du fick en: {slumpad_fisk.namn}")
+    print(f"Värde: {slumpad_fisk.värde} kr")
+    print("============================\n")
 
     return slumpad_fisk
 
 
 
 def vad_vill_du_göra():
-    vad_vill_du_göra = input("Skriv 1 för att fiska, skriv 2 för att gå till ditt inventory, skriv 3 för att gå till affären: ")
-    return vad_vill_du_göra
+    print("\n========== FISHING ==========")
+    print("1. Fiska")
+    print("2. Inventory")
+    print("3. Affär")
+    print("=============================")
+
+    val = input("Vad vill du göra? ")
+    return val

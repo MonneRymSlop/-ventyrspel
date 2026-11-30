@@ -37,14 +37,38 @@ while True:
 
 print("---> NIVÅ 1 <---")
 
+# while True:
+#     fiskeval = Title_modul.vad_vill_du_göra()
+#     if fiskeval == "1":
+#         Title_modul.fånga(1)    
+        
+#     elif fiskeval == "2":
+#         print("bobo")
+#     elif fiskeval == "3":
+#         print("chj")
+
+inventory = []
+        
 while True:
     fiskeval = Title_modul.vad_vill_du_göra()
+
     if fiskeval == "1":
-        Title_modul.Fisk
-        Title_modul.fånga(1)
-        break
+        fångad_fisk = Title_modul.fånga(1)
+        print("DEBUG:", fångad_fisk)
+        inventory.append(fångad_fisk)
+
     elif fiskeval == "2":
-        print("bobo")
+        print("\n====== DITT INVENTORY ======")
+
+        pengar = 0
+
+        for fisk in inventory:
+            print(f"{fisk.namn} - {fisk.värde} kr")
+            pengar += fisk.värde
+
+        print("----------------------------")
+        print(f"Totala pengar: {pengar} kr")
+        print("============================\n")
+
     elif fiskeval == "3":
-        print("chj")
-        
+        print("Du går till affären.")

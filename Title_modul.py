@@ -29,9 +29,9 @@ fiskarnivå2 = [
     Fisk("Abborre", 30, 2),
     Fisk("Sutare", 25, 2),
 ]
-slumpad_fisk = random.choice(fiskarnivå1)
-print("Du fick en:", slumpad_fisk.namn)
-print("Fiskens värde är:", slumpad_fisk.värde)
+# slumpad_fisk = random.choice(fiskarnivå1)
+# print("Du fick en:", slumpad_fisk.namn)
+# print("Fiskens värde är:", slumpad_fisk.värde)
 #___________________________________________________________________________________________
 
 
@@ -40,8 +40,11 @@ def fånga(nivå):
         slumpad_fisk = random.choice(fiskarnivå1)
     elif nivå == 2:
         slumpad_fisk = random.choice(fiskarnivå2)
-    print(slumpad_fisk)
 
+    print("Du fick en:", slumpad_fisk.namn)
+    print("Fiskens värde är:", slumpad_fisk.värde)
+
+    return slumpad_fisk
 
 
 

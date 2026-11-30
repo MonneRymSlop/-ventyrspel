@@ -39,7 +39,7 @@ print("---> NIVÅ 1 <---")
 while True:
     fiskeval = Title_modul.vad_vill_du_göra()
     if fiskeval == "1":
-        Title_modul.nivå1fiske
+        print("poop")
         break
     elif fiskeval == "2":
         print("bobo")

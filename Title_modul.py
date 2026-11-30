@@ -13,47 +13,38 @@ def print_title():
         print(rad)
         time.sleep(0.2)
 
+#___________________________________________________________________________________________
 #NIVÅ 1
+class Fisk    
+    def __init__(self, namn, värde, nivå):
+        self.värde = värde
+        self.namn = namn
 
-fiskarnivå1 ={
-    "Mört": {"vikt":15} ,
-    "Ströming" : {"vikt":15} ,
-    "Sardin":  {"vikt":10}   
-}
+fiskarnivå1 = [
+    Fisk("Mört", 15, 1),
+    Fisk("Strömming", 15, 1),
+    Fisk("Sardin", 10, 1)
 
-def nivå1fiske():
-    fisk = random.choice(dict(fiskarnivå1))
-    info = fiskarnivå1[fisk]
-    print(fisk)
-
-
-# NIVÅ 2
-fiskarnivå2 ={
-    "Abbore":{"vikt":40} ,
-    "Sutare" : {"vikt":45}
-}
+fiskarnivå2 = [
+    Fisk("Abborre", 30, 2),
+    Fisk("Sutare", 25, 2),
+]
+slumpad_fisk = random.choice(fiskarnivå1)
+print("Du fick en:", slumpad_fisk.namn)
+print("Fiskens värde är:", slumpad_fisk.värde)
+#___________________________________________________________________________________________
 
 
-#NIVÅ 3 
-fiskarnivå3={
-    "Gädda": {"vikt":50} ,
-    "lax":{"vikt":60},
-    "öring":{"vikt":55}
-    
-}
+def fånga(nivå):
+    if nivå == 1:
+        slumpad_fisk = random.choice(fiskarnivå1)
+    elif nivå == 2:
+        slumpad_fisk = random.choice(fiskarnivå2)
 
-#NIVÅ 4
-fiskarnivå4 ={
-    "karp":{"vikt":70},
-    "tonfisk":{"vikt":70}
-}
 
-#NIVÅ5
-fiskarnivå5 ={
-    "dugong":{"vikt":80},
-    "haj":{"vikt":90} ,
-    "bläckfisk":{"vikt":85}
-}
+    return slumpad_fisk
+
+
 
 
 def vad_vill_du_göra():

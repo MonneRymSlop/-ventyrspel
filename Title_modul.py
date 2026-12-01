@@ -23,15 +23,14 @@ class Fisk:
 fiskarnivå1 = [
     Fisk("Mört", 15, 1),
     Fisk("Strömming", 15, 1),
-    Fisk("Sardin", 10, 1)
+    Fisk("Sardin", 10, 1),
+    Fisk("Stövel", 0, 1)
 ]
 fiskarnivå2 = [
     Fisk("Abborre", 30, 2),
     Fisk("Sutare", 25, 2),
 ]
-# slumpad_fisk = random.choice(fiskarnivå1)
-# print("Du fick en:", slumpad_fisk.namn)
-# print("Fiskens värde är:", slumpad_fisk.värde)
+
 #___________________________________________________________________________________________
 
 

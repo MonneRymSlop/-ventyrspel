@@ -15,6 +15,9 @@ while True:
         quit()
     else:
         print("Svara 'ja' eller 'nej'.")
+
+#Välj Användarnamn
+Användarnamn = input("\nVälj ett användarnamn: ")
 #________________________________________________________________________________________________________________________________________
 
 #Välja startspö
@@ -55,12 +58,23 @@ inventory = []
 while True:
     fiskeval = Title_modul.vad_vill_du_göra()
 
-    if fiskeval == "1":
+    if fiskeval == "1" and len(inventory) <= 4:
+       
         fångad_fisk = Title_modul.fånga(1)
-        inventory.append(fångad_fisk)
+        spara = input("\nVill du behålla din fångst?")
+        if spara == "ja":
+            print("\nDu sparar fångsten.")
+            inventory.append(fångad_fisk)
+        elif spara == "nej":
+            print("\nFångsten återvänder till havet.")
+        else:
+            print("\nSvara ja eller nej")
 
+        if len(inventory) > 4:
+            print("\nNu är din hink full. Du måste gå till affären för att uppgradera den eller sälja fiskar!")
+            
     elif fiskeval == "2":
-        print("\n====== DITT INVENTORY ======")
+        print("\n========= DIN HINK =========")
 
         pengar = 0
 
@@ -73,5 +87,9 @@ while True:
         print("============================\n")
 
     elif fiskeval == "3":
-        print("Du går till affären.")
+        print(f"\nHej {Användarnamn}! Välkommen till affären.")
+    
+    else:
+        print("\nDet där kan du inte göra.")
+        print("\nSvara 1, 2 eller 3.")
 #________________________________________________________________________________________________________________________________________

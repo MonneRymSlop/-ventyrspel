@@ -19,6 +19,7 @@ class Fisk:
     def __init__(self, namn, värde, nivå):
         self.värde = värde
         self.namn = namn
+        self.nivå = nivå
 
 fiskarnivå1 = [
     Fisk("Mört", 15, 1),
@@ -29,16 +30,41 @@ fiskarnivå1 = [
 fiskarnivå2 = [
     Fisk("Abborre", 30, 2),
     Fisk("Sutare", 25, 2),
+    Fisk("Tom snus dosa", 0, 2),
+    Fisk("Mormors Plånbok", 100 ,2),
+]
+fiskarnivå3 = [
+    Fisk("Gädda", 30, 3),
+    Fisk("Lax", 30, 3),
+    Fisk("Öring", 35, 3),
+    Fisk("Regnbåge", 40, 3),
+]
+fiskarnivå4 = [
+    Fisk("Tonfisk", 45, 4),
+    Fisk("Karp", 40, 4),
+    Fisk("Dungong", 50, 4),
+    Fisk("Bläckfisk", 50, 4),
+]
+fiskarnivå5 = [
+    Fisk("Vit Haj", 100, 5),
+    Fisk("Hammar Haj", 100, 5),
+    Fisk("Mäster Hajen", 1000000 , 5),
 ]
 
 #___________________________________________________________________________________________
-
+#Funktion för att fiska
 
 def fånga(nivå):
     if nivå == 1:
         slumpad_fisk = random.choice(fiskarnivå1)
     elif nivå == 2:
         slumpad_fisk = random.choice(fiskarnivå2)
+    elif nivå == 3:
+        slumpad_fisk = random.choice(fiskarnivå3)
+    elif nivå == 4:
+        slumpad_fisk = random.choice(fiskarnivå4)
+    elif nivå == 5:
+        slumpad_fisk = random.choice(fiskarnivå5)
 
     print("\n========== FÅNGST ==========")
     print(f"Du fick en: {slumpad_fisk.namn}")
@@ -58,3 +84,14 @@ def vad_vill_du_göra():
 
     val = input("Vad vill du göra? ")
     return val
+
+# ska göras 
+# Affär gå, vidare till nästa nivå, köpa hink, sälja fiksar 
+# köpa nästa nivå?
+# Slut? Fånga mäster hajen?
+#köpa nivåerna 
+# nivå 1 (gratis)
+# nivå 2 (50)
+# nivå 3 (100)
+# nivå 4 (150)
+# nivå 5 (200) Du har mäster hajen på kroken dags att dra upp bajshoran 

@@ -36,60 +36,204 @@ for spö, info in fiskespön.items():
     print(f"  Kastvikt:    {info['kastvikt']}")
     print("-----------------------------------")
 
-print("\nDu kan uppgradera ditt fiskespö under spelets gång.")
 
 while True:
-    Val = input("vilket fiskespö vill du ha? ----->  ")
+    Val = input("\nvilket fiskespö vill du ha? ----->  ")
     if Val in fiskespön:
         print(f"Du valde ----> {Val}")
         break
     else:
-        print("Ett sånt spö har vi tyvärr inte, testa igen kompis. Skriv exakt namn på spöet du vill ha!")
+        print("\nEtt sånt spö har vi tyvärr inte, testa igen kompis. Skriv exakt namn på spöet du vill ha!")
 
 #________________________________________________________________________________________________________________________________________
-print("---> NIVÅ 1 <---")
-#________________________________________________________________________________________________________________________________________
-
 #skapa inventory
 inventory = []
+
+#Pengar 
+pengar = 0
+
+#Hinken
+hink_kapacitet = 5
+
+#nivå
+nivå = 1
+
+#priser för nivå
+nivå_priser = {
+    2: 100,
+    3: 250,
+    4: 500,
+    5: 1000
+}
+
+#Hinkpris (uppgradera)
+hink_pris = 100
 #________________________________________________________________________________________________________________________________________
 
-#Nivå 1 kasta        
+#Huvudet :)
 while True:
+
     fiskeval = Title_modul.vad_vill_du_göra()
 
-    if fiskeval == "1" and len(inventory) <= 4:
-       
-        fångad_fisk = Title_modul.fånga(1)
-        spara = input("\nVill du behålla din fångst?")
-        if spara == "ja":
-            print("\nDu sparar fångsten.")
-            inventory.append(fångad_fisk)
-        elif spara == "nej":
-            print("\nFångsten återvänder till havet.")
+    #fiska
+    if fiskeval == "1":
+
+        if len(inventory) >= hink_kapacitet:
+            print("\nDin hink är full")
+            print("Besök affären för att sälja dina fiskar eller uppgradera hinken")
+
         else:
-            print("\nSvara ja eller nej")
+            fångad_fisk = Title_modul.fånga(nivå)
 
-        if len(inventory) > 4:
-            print("\nNu är din hink full. Du måste gå till affären för att uppgradera den eller sälja fiskar!")
-            
+            while True:
+                spara = input("Vill du behålla din fångst")
+
+                if spara == "ja":
+                    inventory.append(fångad_fisk)
+                    print("\nDu sparar fisken")
+                    break
+
+                elif spara == "nej":
+                    print("\nFångsten återvänder till vattnet")
+                    break
+
+                else:
+                    print("Svara ja eller nej")
+
+    #Inventory
     elif fiskeval == "2":
-        print("\n========= DIN HINK =========")
 
-        pengar = 0
+        print(f"\n========= {Användarnamn} =========")
 
         for fisk in inventory:
             print(f"{fisk.namn} - {fisk.värde} kr")
-            pengar += fisk.värde
 
-        print("----------------------------")
-        print(f"Totala pengar: {pengar} kr")
-        print("============================\n")
+        totalt_värde = sum(fisk.värde for fisk in inventory)
 
+        print(f"\n========= {Användarnamn} =========")
+        print(f"Fiskar: {len(inventory)}/{hink_kapacitet}")
+        print(f"Totalt Värde: {totalt_värde} kr")
+        print(f"Dina pengar: {pengar} kr")
+        print(f"\n========= {Användarnamn} =========")
+
+
+    #affär
     elif fiskeval == "3":
-        print(f"\nHej {Användarnamn}! Välkommen till affären.")
-    
+
+        while True:
+
+            print("\n========== BENGANS AFFÄR ==========")
+            print(f"Dina pengar: {pengar} kr")
+            print("-----------------------------------")
+            print("1. Köp nästa nivå")
+            print("2. Uppgradera hinken")
+            print("3. Sälj dina fiskar")
+            print("4. Tillbaka")
+            print("===================================")
+
+            äffärsval = input("Vad vill du göra? ")
+
+            #alternativ 1
+            if äffärsval == "1":
+
+                if nivå == 5:
+                    print("\nDu är på sista nivån Fånga MästerHajen")
+
+                else:
+                    pris = nivå_priser[nivå + 1]
+
+                    print("\n======= KÖP NÄSTA NIVÅ =======")
+                    print(f"Nuvarande nivå: {nivå}")
+                    print(f"Nästa nivå: {nivå + 1}")
+                    print(f"Pris: {pris} kr")
+                    print("==============================")
+
+                    köp = input("Vill du köpa nästa nivå? (ja/nej)")
+
+                    if köp == "ja":
+
+                        if pengar >= pris:
+                            pengar -= pris
+                            nivå += 1
+
+                            print(f"\nDu har låst upp nivå {nivå}!")
+                        else:
+                            print("\nDu har inte tillräckligt med pengar.")
+
+                    elif köp == "nej":
+                        print("\nDu avbryter köpet.")
+
+                    else:
+                        print("\nDu måste svara ja eller nej.")
+
+            elif äffärsval == "2":
+
+                print("\n======= UPPGRADERA HINK =======")
+                print(f"Nuvarande kapacitet: {hink_kapacitet} fiskar")
+                print("Ny kapacitet:", hink_kapacitet + 5 , "fiskar")
+                print(f"Pris: {hink_pris} kr")
+                print("===============================")
+
+                köp = input("Vill du uppgradera hinken? (ja/nej)")
+
+                if köp == "ja":
+
+                    if pengar >= hink_pris:
+                        pengar -= hink_pris
+                        hink_kapacitet += 5
+                        hink_pris += 100
+
+                        print("\nDu har uppgraderat din hink!")
+                        print(f"Ny kapacitet: {hink_kapacitet} fiskar")
+
+                    else:
+                        print("\nDu har inte tillräckligt med pengar.")
+
+                elif köp == "nej":
+                    print("\nDu avbryter köpet.")
+
+                else:
+                    print("\nDu måste svara ja eller nej.")
+
+            elif äffärsval == "3":
+
+                print("\n======= SÄLJ FISKAR =======")
+
+                if len(inventory) == 0:
+                    print("Du har inga fiskar att sälja.")
+
+                else:
+                    försäljningsvärde = sum(fisk.värde for fisk in inventory)
+
+                    print(f"Antal fiskar: {len(inventory)}")
+                    print(f"Du får: {försäljningsvärde} kr")
+
+                    sälja = input("Vill du sälja alla dina fiskar? (ja/nej) ").lower().strip()
+
+                    if sälja == "ja":
+
+                        pengar += försäljningsvärde
+                        inventory.clear()
+
+                        print("\nDu har sålt dina fiskar!")
+                        print(f"Du har nu {pengar} kr.")
+
+                    elif sälja == "nej":
+                        print("\nDu behåller dina fiskar.")
+
+                    else:
+                        print("\nDu måste svara ja eller nej.")
+
+                print("===========================")
+
+            elif äffärsval == "4":
+                print("\nDu lämnar affären.")
+                break
+
+            else:
+                print("\nVälj 1, 2, 3 eller 4.")
+
     else:
         print("\nDet där kan du inte göra.")
-        print("\nSvara 1, 2 eller 3.")
+        print("Svara 1, 2 eller 3.")
 #________________________________________________________________________________________________________________________________________

@@ -22,28 +22,30 @@ class Fisk:
         self.nivå = nivå
 
 fiskarnivå1 = [
-    Fisk("Mört", 15, 1),
+    Fisk("Mört", 1000005, 1),
     Fisk("Strömming", 15, 1),
     Fisk("Sardin", 10, 1),
-    Fisk("Stövel", 0, 1)
+    Fisk("Stövel", 0, 1),
+    Fisk("bottennapp", 0, 1)
 ]
 fiskarnivå2 = [
     Fisk("Abborre", 30, 2),
     Fisk("Sutare", 25, 2),
     Fisk("Tom snus dosa", 0, 2),
     Fisk("Mormors Plånbok", 100 ,2),
+    Fisk("Krabba", 30, 2)
 ]
 fiskarnivå3 = [
-    Fisk("Gädda", 30, 3),
-    Fisk("Lax", 30, 3),
-    Fisk("Öring", 35, 3),
-    Fisk("Regnbåge", 40, 3),
+    Fisk("Gädda", 40, 3),
+    Fisk("Lax", 40, 3),
+    Fisk("Öring", 45, 3),
+    Fisk("Regnbåge", 50, 3),
 ]
 fiskarnivå4 = [
-    Fisk("Tonfisk", 45, 4),
-    Fisk("Karp", 40, 4),
-    Fisk("Dungong", 50, 4),
-    Fisk("Bläckfisk", 50, 4),
+    Fisk("Tonfisk", 95, 4),
+    Fisk("Karp", 90, 4),
+    Fisk("Dungong", 100, 4),
+    Fisk("Bläckfisk", 100, 4),
 ]
 fiskarnivå5 = [
     Fisk("Vit Haj", 100, 5),

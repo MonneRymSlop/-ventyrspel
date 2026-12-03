@@ -71,6 +71,9 @@ hink_pris = 100
 #________________________________________________________________________________________________________________________________________
 
 #Huvudet :)
+
+print(f"\n========== NIVÅ {nivå} ==========")
+
 while True:
 
     fiskeval = Title_modul.vad_vill_du_göra()
@@ -84,6 +87,30 @@ while True:
 
         else:
             fångad_fisk = Title_modul.fånga(nivå)
+           
+            if fångad_fisk.namn == "Mäster Hajen":
+
+                print("\nDU HAR FÅNGAT MÄSTER HAJEN")
+                print("Gissa rätt tal mellan 1 och 10 för att vinna FISHMANS")
+                print("Du har fyra försök")
+
+                hemligt_tal = random.randint(1, 10)
+
+                for försök in range(4):
+
+                    gissning = int(input("\nGissa tal: "))
+
+                    if gissning == hemligt_tal:
+                        print("\nGRATTIS! DU HAR VUNNIT FISHMANS!")
+                        break
+                    else:
+                        print("Fel! Försök igen.")
+
+                else:
+                    print("\nDu misslyckades! Fortsätt fiska.")
+
+                if gissning == hemligt_tal:
+                    break          
 
             while True:
                 spara = input("Vill du behålla din fångst")
@@ -156,7 +183,9 @@ while True:
                             pengar -= pris
                             nivå += 1
 
-                            print(f"\nDu har låst upp nivå {nivå}!")
+                            print(f"\n========== NIVÅ {nivå} ==========")
+                            print(f"Du har låst upp nivå {nivå}!")
+
                         else:
                             print("\nDu har inte tillräckligt med pengar.")
 
@@ -237,3 +266,4 @@ while True:
         print("\nDet där kan du inte göra.")
         print("Svara 1, 2 eller 3.")
 #________________________________________________________________________________________________________________________________________
+
